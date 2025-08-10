@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Hold to Open in New Tab",
+  "version": "1.0",
+  "description": "Click and hold YouTube videos for 1 second to open them in a new tab",
+  
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "contextMenus"
+  ],
+  
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+  
+
+}
